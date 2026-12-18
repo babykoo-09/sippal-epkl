@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-floresta: #228B22;
+  --color-rio: #4682B4;
+  --color-terra: #8B4513;
+  --color-sol: #FFD700;
+  --color-laranja: #CC5500;
+  --color-cinza: #F0F0F0;
+  --color-alerta: #CC0000;
+}
+
+@layer base {
+  :root {
+    --surface-canvas: #F6F8F4;
+    --surface-card: #FFFFFF;
+    --surface-muted: #F0F0F0;
+    --ink-primary: #1A221A;
+    --ink-secondary: #4A554A;
+    --ink-muted: #6B766B;
+    --border-subtle: #DCE2D8;
+    --border-input: #C8D2C4;
+  }
+
+  html,
+  body {
+    font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-display {
+    font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Símbolos Ambientais Brasileiros — Light Mode Component Tokens */
+.epkl-card {
+  background-color: #FFFFFF;
+  color: #1A221A;
+  border: 1px solid #DCE2D8;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+
+.epkl-card-hover:hover {
+  box-shadow: 0 6px 20px rgba(34, 139, 34, 0.12);
+  border-color: #C2D1BC;
+}
+
+.epkl-btn-primary {
+  background-color: #228B22;
+  color: #FFFFFF;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 200ms ease-out, transform 150ms ease-out, box-shadow 200ms ease-out;
+}
+
+.epkl-btn-primary:hover:not(:disabled) {
+  background-color: #1B701B;
+  box-shadow: 0 4px 12px rgba(34, 139, 34, 0.24);
+}
+
+.epkl-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.epkl-btn-accent {
+  background-color: #CC5500;
+  color: #FFFFFF;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 200ms ease-out, transform 150ms ease-out, box-shadow 200ms ease-out;
+}
+
+.epkl-btn-accent:hover:not(:disabled) {
+  background-color: #A84400;
+  box-shadow: 0 4px 12px rgba(204, 85, 0, 0.24);
+}
+
+.epkl-btn-accent:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.epkl-btn-outline {
+  background-color: transparent;
+  color: #1A221A;
+  border: 1.5px solid #C8D2C4;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+}
+
+.epkl-btn-outline:hover:not(:disabled) {
+  background-color: #F0F0F0;
+  border-color: #4682B4;
+  color: #1D3E5B;
+}
+
+.epkl-btn-danger {
+  background-color: #CC0000;
+  color: #FFFFFF;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 200ms ease-out, transform 150ms ease-out;
+}
+
+.epkl-btn-danger:hover:not(:disabled) {
+  background-color: #A30000;
+}
+
+.epkl-input {
+  background-color: #F6F8F4;
+  border: 1px solid #C8D2C4;
+  border-radius: 0.5rem;
+  color: #1A221A;
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+}
+
+.epkl-input::placeholder {
+  color: #6B766B;
+}
+
+.epkl-input option {
+  background-color: #FFFFFF;
+  color: #1A221A;
+}
+
+.epkl-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: #4682B4;
+  box-shadow: 0 0 0 2px #F6F8F4, 0 0 0 4px #4682B4;
+}
+
+@keyframes epklFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.epkl-reveal {
+  animation: epklFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sippalRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sippalLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sippalBarSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+.sippal-ring-spin {
+  animation: sippalRingSpin 4.5s linear infinite;
+  will-change: transform;
+}
+
+.sippal-logo-float {
+  animation: sippalLogoFloat 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sippal-bar-slide {
+  animation: sippalBarSlide 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epkl-reveal,
+  .sippal-ring-spin,
+  .sippal-logo-float,
+  .sippal-bar-slide {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

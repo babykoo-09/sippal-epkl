@@ -1,0 +1,6 @@
+{
+  "name": "e-PKL — Kehadiran & Jurnal Peserta PKL",
+  "description": "Aplikasi web Kehadiran, Jurnal Harian, Nilai, IDUKA, Proyek, dan Lokasi PKL SMK Al-Fatah Banjarnegara dengan registrasi akun email dan password.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

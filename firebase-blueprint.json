@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profile of an e-PKL participant, teacher mentor, industry mentor, or coordinator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "jurusan": { "type": "string", "enum": ["PPLG", "TKR", "AKL"] },
+        "konsentrasi": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["siswa", "guru", "instansi", "admin"] },
+        "statusAkun": { "type": "string", "enum": ["active", "inactive"] },
+        "idukaNama": { "type": "string", "maxLength": 120 },
+        "idukaStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+        "pembimbingNama": { "type": "string", "maxLength": 100 },
+        "pembimbingUid": { "type": "string", "maxLength": 128 },
+        "pembimbingGuruNama": { "type": "string", "maxLength": 100 },
+        "hariPkl": { "type": "array" },
+        "jamMulai": { "type": "string", "maxLength": 10, "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$" },
+        "jamSelesai": { "type": "string", "maxLength": 10, "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$" },
+        "avatarUrl": { "type": "string", "maxLength": 40000 },
+        "activatedInviteCode": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nama", "jurusan", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for user email and phone number.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "telepon": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "JurnalEntry": {
+      "title": "JurnalEntry",
+      "description": "Daily PKL journal entry with photo URL, geofence telemetry, and validation status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "siswaNama": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "jurusan": { "type": "string", "enum": ["PPLG", "TKR", "AKL"] },
+        "tanggal": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "elemenId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "elemenJudul": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "deskripsi": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "kategori": { "type": "string", "enum": ["hadir", "sakit", "izin", "alpa"] },
+        "isDraft": { "type": "boolean" },
+        "statusValidasi": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "komentarGuru": { "type": "string", "maxLength": 500 },
+        "fotoNama": { "type": "string", "maxLength": 200 },
+        "fotoUrl": { "type": "string", "maxLength": 600 },
+        "geoLat": { "type": "number" },
+        "geoLng": { "type": "number" },
+        "geoDistanceM": { "type": "number" },
+        "geoVerified": { "type": "boolean" },
+        "autoAlpa": { "type": "boolean" },
+        "ttdGuruNama": { "type": "string", "maxLength": 100 },
+        "ttdGuruDataUrl": { "type": "string", "maxLength": 16000 },
+        "ttdGuruTanggal": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "siswaNama", "tanggal", "elemenId", "elemenJudul", "deskripsi", "kategori", "isDraft", "statusValidasi", "createdAt", "updatedAt"]
+    },
+    "AbsensiEntry": {
+      "title": "AbsensiEntry",
+      "description": "Daily PKL attendance record separate from journals, enforcing geofence for Hadir and proof letter for Izin/Sakit.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "siswaNama": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "jurusan": { "type": "string", "enum": ["PPLG", "TKR", "AKL"] },
+        "tanggal": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "waktuWib": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["hadir", "sakit", "izin", "alpa"] },
+        "keterangan": { "type": "string", "maxLength": 500 },
+        "suratKeteranganNama": { "type": "string", "maxLength": 200 },
+        "suratKeteranganUrl": { "type": "string", "maxLength": 45000 },
+        "tanpaSurat": { "type": "boolean" },
+        "geoLat": { "type": "number" },
+        "geoLng": { "type": "number" },
+        "geoDistanceM": { "type": "number" },
+        "geoVerified": { "type": "boolean" },
+        "idukaNama": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "siswaNama", "tanggal", "status", "keterangan", "createdAt", "updatedAt"]
+    },
+    "ProyekEntry": {
+      "title": "ProyekEntry",
+      "description": "Student PKL self-project or portfolio submission.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "judul": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "deskripsi": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "tautan": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["draft", "submitted", "reviewed"] },
+        "nilai": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "judul", "deskripsi", "status", "createdAt", "updatedAt"]
+    },
+    "LokasiEntry": {
+      "title": "LokasiEntry",
+      "description": "Student mapped IDUKA location, geofence radius, and coordinator approval status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "siswaNama": { "type": "string", "maxLength": 100 },
+        "namaIduka": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "pimpinan": { "type": "string", "maxLength": 100 },
+        "kontak": { "type": "string", "maxLength": 40 },
+        "emailIduka": { "type": "string", "maxLength": 160 },
+        "alamat": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "kota": { "type": "string", "maxLength": 80 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "radiusMeter": { "type": "number" },
+        "jurusan": { "type": "string", "enum": ["PPLG", "TKR", "AKL"] },
+        "pembimbingLapangan": { "type": "string", "maxLength": 100 },
+        "hariPkl": { "type": "array" },
+        "jamMulai": { "type": "string", "maxLength": 10, "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$" },
+        "jamSelesai": { "type": "string", "maxLength": 10, "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$" },
+        "ketentuanPkl": { "type": "string", "maxLength": 400 },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "catatanKaprog": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "namaIduka", "alamat", "jurusan", "createdAt", "updatedAt"]
+    },
+    "NilaiEntry": {
+      "title": "NilaiEntry",
+      "description": "PKL grade evaluation assigned by mentor or coordinator.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "siswaNama": { "type": "string", "maxLength": 100 },
+        "elemenJudul": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "skor": { "type": "number" },
+        "predikat": { "type": "string", "maxLength": 30 },
+        "catatan": { "type": "string", "maxLength": 500 },
+        "penilaiNama": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "elemenJudul", "skor", "predikat", "createdAt", "updatedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "One-time invitation code to activate guru or instansi roles.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 6, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetRole": { "type": "string", "enum": ["guru", "instansi"] },
+        "jurusan": { "type": "string", "enum": ["PPLG", "TKR", "AKL"] },
+        "label": { "type": "string", "maxLength": 100 },
+        "used": { "type": "boolean" },
+        "usedBy": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "usedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "targetRole", "jurusan", "used", "createdBy", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification for journal reminders, validation feedback, and IDUKA approvals.",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "type": { "type": "string", "enum": ["reminder", "validation", "approval", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUid", "title", "message", "type", "read", "createdAt"]
+    },
+    "MasterCatalog": {
+      "title": "MasterCatalog",
+      "description": "School master lists for classes, majors, partner IDUKA, and web settings managed by coordinator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "kelasList": { "type": "array" },
+        "idukaPartners": { "type": "array" },
+        "webSettings": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profile document." },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Private PII subcollection." },
+    "/jurnals/{jurnalId}": { "schema": { "$ref": "#/entities/JurnalEntry" }, "description": "Daily PKL journals." },
+    "/absensis/{absensiId}": { "schema": { "$ref": "#/entities/AbsensiEntry" }, "description": "Daily PKL attendance records." },
+    "/proyeks/{proyekId}": { "schema": { "$ref": "#/entities/ProyekEntry" }, "description": "PKL self-projects." },
+    "/lokasis/{lokasiId}": { "schema": { "$ref": "#/entities/LokasiEntry" }, "description": "IDUKA location and geofence requests." },
+    "/nilais/{nilaiId}": { "schema": { "$ref": "#/entities/NilaiEntry" }, "description": "PKL competency grades." },
+    "/inviteCodes/{codeId}": { "schema": { "$ref": "#/entities/InviteCode" }, "description": "Invite codes for Guru/IDUKA activation." },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "User notifications." },
+    "/masterData/{docId}": { "schema": { "$ref": "#/entities/MasterCatalog" }, "description": "School master data managed by coordinator." }
+  }
+}
